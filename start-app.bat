@@ -1,0 +1,3 @@
+@echo off
+echo Membuka PediOT SOAP AI...
+start "" "%~dp0index.html"

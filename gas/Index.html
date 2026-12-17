@@ -1,0 +1,2763 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PediOT SOAP AI — Paediatric Occupational Therapy</title>
+  <style>
+:root {
+  --bg-cream: #fdfcf0;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --border-mint: #cdeee4;
+  --border-subtle: #e2e8f0;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --teal-dark: #0f766e;
+  --teal-primary: #0d9488;
+  --sky-primary: #0284c7;
+  --blue-soft: #eff6ff;
+  --blue-border: #bfdbfe;
+  --blue-text: #1d4ed8;
+  --peach-soft: #fff7ed;
+  --peach-border: #fed7aa;
+  --peach-text: #c2410c;
+  --purple-soft: #faf5ff;
+  --purple-border: #e9d5ff;
+  --purple-text: #7e22ce;
+  --yellow-soft: #fefce8;
+  --yellow-border: #fde68a;
+  --yellow-text: #a16207;
+  --pink-soft: #fdf2f8;
+  --pink-border: #fbcfe8;
+  --pink-text: #be185d;
+  --mint-soft: #ecfdf5;
+  --mint-border: #a7f3d0;
+  --mint-text: #047857;
+  --green-soft: #f0fdf4;
+  --green-border: #bbf7d0;
+  --green-text: #15803d;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 118, 110, 0.09);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Centered Auth & Program Screens */
+.auth-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border-mint);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 460px;
+  padding: 28px 24px;
+  text-align: center;
+  position: relative;
+}
+
+.auth-settings-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #f1f5f9;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.auth-settings-btn:hover {
+  background: #e2e8f0;
+  color: var(--text-main);
+}
+
+.brand-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #10b981, #0ea5e9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 6px 14px rgba(14, 165, 233, 0.25);
+  margin-bottom: 12px;
+}
+
+.brand-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--teal-dark);
+  letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.welcome-line {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal-primary);
+  margin-top: 10px;
+}
+
+.section-prompt {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 14px 0 12px;
+}
+
+.therapist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.therapist-card {
+  background: #f0fdfa;
+  border: 1.5px solid #99f6e4;
+  border-radius: var(--radius-md);
+  padding: 14px 10px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.therapist-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal-primary);
+  box-shadow: 0 6px 14px rgba(13, 148, 136, 0.15);
+  background: #ccfbf1;
+}
+
+.therapist-avatar {
+  font-size: 24px;
+}
+
+.therapist-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+
+.therapist-role {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.program-card {
+  border-radius: var(--radius-md);
+  padding: 14px 10px;
+  border: 1.5px solid var(--border-subtle);
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: not-allowed;
+  opacity: 0.72;
+  transition: all 0.18s ease;
+}
+
+.program-card.active {
+  background: #f0fdfa;
+  border-color: #5eead4;
+  cursor: pointer;
+  opacity: 1;
+}
+
+.program-card.active:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal-primary);
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.16);
+}
+
+.program-icon {
+  font-size: 24px;
+}
+
+.program-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.program-card.active .program-name {
+  color: var(--teal-dark);
+}
+
+.program-status {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.program-card.active .program-status {
+  color: var(--teal-primary);
+}
+
+.btn-pill-soft {
+  margin-top: 14px;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-pill-soft:hover {
+  background: #bae6fd;
+}
+
+.brand-footer {
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Main App Header */
+.topbar {
+  background: linear-gradient(90deg, #0d9488 0%, #0891b2 55%, #0284c7 100%);
+  color: #ffffff;
+  padding: 10px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.2);
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.topbar-title {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.topbar-sub {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill-therapist {
+  background: #ffffff;
+  color: var(--teal-dark);
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pill-settings {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill-settings:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.pill-new-client {
+  background: #f43f5e;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(244, 63, 94, 0.35);
+}
+
+.pill-new-client:hover {
+  background: #e11d48;
+}
+
+/* Main Workspace Container */
+.workspace {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.notice-bar {
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.panel-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border-mint);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--teal-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.panel-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: -6px;
+  margin-bottom: 14px;
+}
+
+/* Form Grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.form-control {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--text-main);
+  background: #ffffff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--teal-primary);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.form-control[readonly] {
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+}
+
+.btn-fetch {
+  background: var(--teal-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-fetch:hover {
+  background: var(--teal-dark);
+}
+
+/* Sub-cards inside Patient Progress */
+.sub-card {
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.sub-card.blue {
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+}
+
+.sub-card.peach {
+  background: var(--peach-soft);
+  border: 1px solid var(--peach-border);
+}
+
+.sub-card.purple {
+  background: var(--purple-soft);
+  border: 1px solid var(--purple-border);
+}
+
+.sub-card-title {
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.sub-card.blue .sub-card-title { color: var(--blue-text); }
+.sub-card.peach .sub-card-title { color: var(--peach-text); }
+.sub-card.purple .sub-card-title { color: var(--purple-text); }
+
+.sub-card-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* Selectable Tag Chips */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chip-btn:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.sub-card.blue .chip-btn.selected {
+  background: #2563eb;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.sub-card.peach .chip-btn.selected {
+  background: #ea580c;
+  border-color: #c2410c;
+  color: #ffffff;
+}
+
+/* KKM Stats Strip */
+.kkm-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat-box {
+  background: #ffffff;
+  border: 1px solid var(--purple-border);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--purple-text);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* KKM 7 Components Grid */
+.kkm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kkm-card {
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kkm-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.08);
+}
+
+.kkm-card.span-2 {
+  grid-column: 1 / -1;
+}
+
+.kkm-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kkm-icon {
+  font-size: 20px;
+}
+
+.kkm-arrow {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.kkm-title {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.kkm-count {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.kkm-progress-track {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.kkm-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Color themes for the 7 KKM cards */
+.kkm-blue   { background: #e0f2fe; border-color: #bae6fd; color: #1e40af; }
+.kkm-blue   .kkm-progress-fill { background: #2563eb; }
+
+.kkm-yellow { background: #fef9c3; border-color: #fde047; color: #854d0e; }
+.kkm-yellow .kkm-progress-fill { background: #ca8a04; }
+
+.kkm-purple { background: #f3e8ff; border-color: #d8b4fe; color: #6b21a8; }
+.kkm-purple .kkm-progress-fill { background: #9333ea; }
+
+.kkm-pink   { background: #fce7f3; border-color: #f9a8d4; color: #9d174d; }
+.kkm-pink   .kkm-progress-fill { background: #db2777; }
+
+.kkm-teal   { background: #ccfbf1; border-color: #99f6e4; color: #0f766e; }
+.kkm-teal   .kkm-progress-fill { background: #0d9488; }
+
+.kkm-orange { background: #ffedd5; border-color: #fdba74; color: #9a3412; }
+.kkm-orange .kkm-progress-fill { background: #ea580c; }
+
+.kkm-green  { background: #dcfce7; border-color: #86efac; color: #166534; }
+.kkm-green  .kkm-progress-fill { background: #16a34a; }
+
+/* Therapist Notes */
+.notes-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.ai-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* Big Gradient Generate Button */
+.btn-generate-soap {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #1e293b;
+  background: linear-gradient(90deg, #facc15 0%, #fb923c 50%, #fb7185 100%);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(251, 146, 60, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s;
+}
+
+.btn-generate-soap:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(251, 146, 60, 0.4);
+}
+
+.btn-generate-soap:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* SOAP Output Card */
+.soap-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.btn-action {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: filter 0.15s;
+}
+
+.btn-action:hover {
+  filter: brightness(0.95);
+}
+
+.btn-save   { background: #facc15; color: #422006; }
+.btn-copy   { background: #0f766e; color: #ffffff; }
+.btn-print  { background: #e2e8f0; color: #1e293b; }
+.btn-clear  { background: #e0f2fe; color: #0369a1; }
+
+.sessions-strip {
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.sessions-strip-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #1e40af;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sessions-strip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.session-pill {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.session-pill.filled {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+  cursor: pointer;
+}
+
+.session-pill.filled:hover {
+  background: #bfdbfe;
+}
+
+.btn-compare {
+  background: #9333ea;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 13px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-view-all {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.status-banner {
+  background: #fefce8;
+  border: 1px solid #fef08a;
+  color: #854d0e;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.soap-editor {
+  width: 100%;
+  min-height: 360px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #0f172a;
+  background: #fbfcfd;
+  resize: vertical;
+}
+
+.soap-editor:focus {
+  outline: none;
+  border-color: var(--teal-primary);
+  background: #ffffff;
+}
+
+.soap-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Modal Backdrop & Dialog */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-box {
+  background: #ffffff;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f8fafc;
+}
+
+.modal-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.modal-close {
+  background: #e2e8f0;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #334155;
+}
+
+.modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  background: #f8fafc;
+}
+
+/* Assessment Item Row inside Modal */
+.assess-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.assess-item-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  flex: 1;
+  min-width: 220px;
+}
+
+.assess-rating-group {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.rate-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+}
+
+.rate-btn.active-achieved {
+  background: #16a34a;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+.rate-btn.active-assist {
+  background: #f59e0b;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.rate-btn.active-needs {
+  background: #ef4444;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+/* Session History / Compare cards */
+.history-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #f8fafc;
+}
+
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  z-index: 200;
+}
+
+/* Print styling */
+@media print {
+  body { background: #ffffff; }
+  .topbar, .notice-bar, .no-print, .soap-toolbar, .sessions-strip, .status-banner, .btn-generate-soap {
+    display: none !important;
+  }
+  .panel-card { border: none; box-shadow: none; padding: 0; }
+  .soap-editor { border: none; min-height: auto; overflow: visible; }
+}
+
+@media (max-width: 640px) {
+  .form-grid, .kkm-grid, .compare-grid {
+    grid-template-columns: 1fr;
+  }
+  .kkm-card.span-2 {
+    grid-column: auto;
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- SCREEN 1: SELECT THERAPIST -->
+  <section id="screen-therapist" class="auth-screen">
+    <div class="auth-card">
+      <button type="button" class="auth-settings-btn" id="btn-open-settings-login">⚙️ Settings</button>
+      <div class="brand-badge">🧩</div>
+      <h1 class="brand-title">PediOT SOAP AI</h1>
+      <p class="brand-subtitle">
+        Pediatric Occupational Therapy<br />
+        <span id="login-unit-subtitle">Unit Terapi Cara Kerja • Hospital Daerah / Klinik Kesihatan</span>
+      </p>
+      <p class="section-prompt">Select Therapist</p>
+      <div id="therapist-grid" class="therapist-grid"></div>
+      <p class="brand-footer">🌈 Play. Learn. Participate. Grow.</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: CHOOSE CLINICAL PROGRAM -->
+  <section id="screen-program" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="brand-badge">🧩</div>
+      <h1 class="brand-title">PediOT SOAP AI</h1>
+      <p class="brand-subtitle">
+        Pediatric Occupational Therapy<br />
+        <span id="program-unit-subtitle">Unit Terapi Cara Kerja • Hospital Daerah / Klinik Kesihatan</span>
+      </p>
+      <p id="welcome-therapist" class="welcome-line">Welcome, Therapist 🌈</p>
+      <p class="section-prompt">Choose Clinical Program</p>
+      <div id="program-grid" class="program-grid"></div>
+      <button type="button" id="btn-change-therapist" class="btn-pill-soft">← Change Therapist</button>
+      <p class="brand-footer">🌈 Play. Learn. Participate. Grow.</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: MAIN CLINICAL DOCUMENTATION WORKSPACE -->
+  <div id="screen-workspace" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <div class="topbar-logo">🧩</div>
+          <div>
+            <div class="topbar-title">PediOT SOAP AI</div>
+            <div id="topbar-subtitle" class="topbar-sub">Unit Terapi Cara Kerja • School Readiness</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="btn-switch-therapist" class="pill-therapist" title="Change Therapist or Program">
+            👩‍⚕️ <span id="topbar-therapist-name">Therapist</span>
+          </button>
+          <button type="button" id="btn-open-settings" class="pill-settings">⚙️ Settings</button>
+          <button type="button" id="btn-new-client" class="pill-new-client">🔄 New Client</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="notice-bar">
+        Clinical Documentation System — Authorised users only. AI subject to approved clinical configuration.
+      </div>
+
+      <!-- CARD 1: CLIENT & SESSION PROFILE -->
+      <section class="panel-card no-print">
+        <h2 class="panel-title">👶 Client &amp; Session Profile</h2>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="input-ic">Patient IC / MyKid</label>
+            <div class="input-row">
+              <input
+                type="text"
+                id="input-ic"
+                class="form-control"
+                placeholder="12-digit IC / MyKid (e.g. 200512021234)"
+                maxlength="14"
+              />
+              <button type="button" id="btn-fetch-patient" class="btn-fetch">🔍 Fetch</button>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="input-name">Patient Full Name</label>
+            <input type="text" id="input-name" class="form-control" placeholder="Patient full name" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-age">Age</label>
+            <input type="text" id="input-age" class="form-control" placeholder="e.g. 5 y/o 6 m/o" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-gender">Gender</label>
+            <select id="input-gender" class="form-control">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="input-diagnosis">Diagnosis / Clinical Presentation</label>
+            <input
+              type="text"
+              id="input-diagnosis"
+              class="form-control"
+              list="diagnosis-suggestions"
+              placeholder="Type diagnosis here (e.g. ASD, ADHD, GDD, Speech Delay, Fine Motor Delay)"
+            />
+            <datalist id="diagnosis-suggestions">
+              <option value="Autism Spectrum Disorder (ASD)"></option>
+              <option value="Attention Deficit Hyperactivity Disorder (ADHD)"></option>
+              <option value="Global Developmental Delay (GDD)"></option>
+              <option value="Speech and Language Delay"></option>
+              <option value="Down Syndrome"></option>
+              <option value="Sensory Processing Disorder"></option>
+              <option value="Fine Motor &amp; Handwriting Delay"></option>
+              <option value="Specific Learning Disorder / Dyslexia"></option>
+              <option value="Cerebral Palsy"></option>
+            </datalist>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-therapist">Therapist In-Charge</label>
+            <input type="text" id="input-therapist" class="form-control" readonly />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-program">Clinical Program</label>
+            <input type="text" id="input-program" class="form-control" readonly />
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="select-session-focus">Session Focus</label>
+            <select id="select-session-focus" class="form-control"></select>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD 2: PATIENT PROGRESS -->
+      <section class="panel-card no-print">
+        <h2 class="panel-title">🌱 Patient Progress</h2>
+        <p class="panel-desc">
+          Document the patient's functional performance, clinical findings and progress observed during today's occupational therapy session.
+        </p>
+
+        <!-- Clinical Observation -->
+        <div class="sub-card blue">
+          <div class="sub-card-title">👀 Clinical Observation</div>
+          <div class="sub-card-hint">General observations during today's session.</div>
+          <div id="obs-chips" class="chip-group"></div>
+        </div>
+
+        <!-- Parent's Concerns -->
+        <div class="sub-card peach">
+          <div class="sub-card-title">👨‍👩‍👧 Parent's Concerns</div>
+          <div class="sub-card-hint">Select concerns reported by the caregiver only. Leave blank if no report was obtained.</div>
+          <div id="concern-chips" class="chip-group"></div>
+        </div>
+
+        <!-- KKM School Readiness Assessment -->
+        <div class="sub-card purple">
+          <div class="sub-card-title">📋 KKM School Readiness Assessment</div>
+          <div class="sub-card-hint">
+            Select a component to document assessment findings. Multiple selections are allowed for components 1-6. Leave unassessed activities blank.
+          </div>
+
+          <div class="kkm-stats">
+            <div class="stat-box">
+              <div class="stat-value" id="stat-total-items">70</div>
+              <div class="stat-label">TOTAL ITEMS</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="stat-documented-items">0</div>
+              <div class="stat-label">DOCUMENTED</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="stat-components-count">7</div>
+              <div class="stat-label">COMPONENTS</div>
+            </div>
+          </div>
+
+          <div id="kkm-grid" class="kkm-grid"></div>
+        </div>
+
+        <!-- Therapist's Notes -->
+        <div class="form-group">
+          <label class="form-label" for="input-therapist-notes">📝 Therapist's Notes</label>
+          <textarea
+            id="input-therapist-notes"
+            class="form-control notes-textarea"
+            placeholder="Activities performed, caregiver report if available, patient's response, functional performance, improvements, difficulties and assistance required during today's session..."
+          ></textarea>
+          <div class="ai-hint">
+            ✨ AI will organise the documented findings into a complete clinical SOAP note, including clinical reasoning, therapy aims and intervention plan.
+          </div>
+        </div>
+      </section>
+
+      <!-- GENERATE BUTTON -->
+      <button type="button" id="btn-generate-soap" class="btn-generate-soap no-print">
+        ✨ Generate AI Clinical SOAP ✨
+      </button>
+
+      <!-- CARD 3: CLINICAL OT SOAP NOTE -->
+      <section class="panel-card">
+        <h2 class="panel-title no-print">📄 Clinical OT SOAP Note</h2>
+
+        <div class="soap-toolbar no-print">
+          <button type="button" id="btn-save-sync" class="btn-action btn-save">📌 Save &amp; Sync</button>
+          <button type="button" id="btn-copy-soap" class="btn-action btn-copy">📋 Copy</button>
+          <button type="button" id="btn-print-soap" class="btn-action btn-print">🖨️ Print</button>
+          <button type="button" id="btn-clear-soap" class="btn-action btn-clear">Clear</button>
+        </div>
+
+        <div class="sessions-strip no-print">
+          <div class="sessions-strip-label">📊 Last 3 Sessions</div>
+          <div class="sessions-strip-row">
+            <span id="last-session-slots" class="sessions-strip-row"></span>
+            <button type="button" id="btn-compare-sessions" class="btn-compare">Compare</button>
+            <button type="button" id="btn-view-all-sessions" class="btn-view-all">📁 View All Sessions</button>
+          </div>
+        </div>
+
+        <div id="soap-status-banner" class="status-banner no-print">
+          ⭐ Select assessment findings to begin.
+        </div>
+
+        <textarea
+          id="soap-output"
+          class="soap-editor"
+          placeholder="AI-generated full clinical SOAP note will appear here..."
+        ></textarea>
+
+        <div class="soap-footer no-print">
+          <span>AI draft — therapist review required.</span>
+          <span id="soap-word-count">0 words</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: KKM COMPONENT ASSESSMENT -->
+  <div id="modal-kkm" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div id="modal-kkm-title" class="modal-title">Component</div>
+          <div id="modal-kkm-sub" style="font-size: 11px; color: #64748b;">Tap a status for each assessed item (tap again to leave blank).</div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-kkm">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-kkm-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="btn-kkm-clear-comp" class="btn-action btn-clear">Clear Component</button>
+        <button type="button" id="btn-kkm-mark-achieved" class="btn-action btn-print">Mark All Achieved</button>
+        <button type="button" class="btn-action btn-copy" data-close-modal="modal-kkm">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SESSION HISTORY / COMPARE -->
+  <div id="modal-sessions" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div id="modal-sessions-title" class="modal-title">📁 Saved Sessions</div>
+        <button type="button" class="modal-close" data-close-modal="modal-sessions">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-sessions-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-action btn-copy" data-close-modal="modal-sessions">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS -->
+  <div id="modal-settings" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">⚙️ Unit &amp; System Settings</div>
+        <button type="button" class="modal-close" data-close-modal="modal-settings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="set-unit-name">Unit Name</label>
+            <input type="text" id="set-unit-name" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="set-hospital-name">Hospital / Clinic Name</label>
+            <input type="text" id="set-hospital-name" class="form-control" />
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="set-therapists">Therapists (one per line: Name | Role)</label>
+            <textarea id="set-therapists" class="form-control" rows="4" placeholder="Hafidzoh | Pediatric OT&#10;Amirah | Pediatric OT"></textarea>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="set-gemini-key">Google Gemini API Key (Optional — leave blank to use built-in clinical SOAP generator)</label>
+            <input type="password" id="set-gemini-key" class="form-control" placeholder="AIza..." />
+          </div>
+          <div class="form-group full" style="border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 4px;">
+            <label class="form-label">Data Backup (JSON)</label>
+            <div class="soap-toolbar" style="margin-top: 4px; margin-bottom: 0;">
+              <button type="button" id="btn-export-data" class="btn-action btn-print">📥 Export All Records</button>
+              <label class="btn-action btn-clear" style="cursor: pointer;">
+                📤 Import Backup
+                <input type="file" id="input-import-data" accept="application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-action btn-clear" data-close-modal="modal-settings">Cancel</button>
+        <button type="button" id="btn-save-settings" class="btn-action btn-copy">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+/**
+ * PediOT SOAP AI — Clinical Configuration & KKM School Readiness Data
+ * 7 Components = 70 Total Assessment Items (8 + 2 + 12 + 7 + 27 + 9 + 5)
+ */
+
+window.PEDIOT_DATA = {
+  defaultConfig: {
+    unitName: 'Unit Terapi Cara Kerja',
+    hospitalName: 'Hospital Daerah / Klinik Kesihatan',
+    geminiApiKey: '',
+    geminiModel: 'gemini-2.5-flash',
+    therapists: [
+      { id: 't1', name: 'Hafidzoh', role: 'Pediatric OT', avatar: '👩‍⚕️' },
+      { id: 't2', name: 'Amirah', role: 'Pediatric OT', avatar: '👩‍⚕️' }
+    ]
+  },
+
+  programs: [
+    { id: 'physical', name: 'Paediatric Physical', icon: '🤸', active: false, status: 'Coming Soon' },
+    { id: 'eip', name: 'Early Intervention Program', icon: '🧸', active: false, status: 'Coming Soon' },
+    { id: 'school_readiness', name: 'School Readiness', icon: '🎒', active: true, status: 'Active Module' },
+    { id: 'sld', name: 'Specific Learning Disorder', icon: '📚', active: false, status: 'Coming Soon' }
+  ],
+
+  sessionFocusOptions: [
+    'School Readiness Intervention',
+    'Initial Assessment (School Readiness)',
+    'Re-assessment / Progress Review',
+    'Fine Motor & Pre-Writing Skills',
+    'ADL & Self-Care Independence',
+    'Sensory Regulation & Attention',
+    'Caregiver Education & Home Program'
+  ],
+
+  clinicalObservations: [
+    'Accompanied by caregiver',
+    'Cooperative',
+    'Good engagement',
+    'Easily distracted',
+    'Required frequent redirection',
+    'Limited eye contact',
+    'Limited verbal communication',
+    'Poor frustration tolerance',
+    'Difficulty with transitions',
+    'Fatigued easily'
+  ],
+
+  parentConcerns: [
+    'No new concerns reported',
+    'Poor attention span',
+    'Difficulty following instructions',
+    'Learning difficulties',
+    'Handwriting difficulties',
+    'Behavioural difficulties',
+    'Sensory difficulties',
+    'Poor social interaction',
+    'Dependent in self-care'
+  ],
+
+  kkmComponents: [
+    {
+      id: 'gross_motor',
+      number: 1,
+      title: '1. Gross Motor Skills',
+      icon: '🤸',
+      theme: 'kkm-blue',
+      items: [
+        'Walks smoothly and alternates feet when ascending/descending stairs',
+        'Runs with coordinated arm-leg movement and stops/turns safely',
+        'Jumps forward with both feet together',
+        'Hops on one foot (3-5 consecutive hops)',
+        'Throws a ball overhead with target direction',
+        'Catches a tossed/bounced ball using both hands',
+        'Kicks a stationary or rolling ball forward with balance',
+        'Climbs playground or therapy equipment safely'
+      ]
+    },
+    {
+      id: 'postural_balance',
+      number: 2,
+      title: '2. Postural Control & Balance',
+      icon: '🧍',
+      theme: 'kkm-yellow',
+      items: [
+        'Maintains upright sitting posture at table without slumping or leaning',
+        'Stands on one foot independently for at least 5 seconds'
+      ]
+    },
+    {
+      id: 'fine_motor',
+      number: 3,
+      title: '3. Fine Motor Skills',
+      icon: '✍️',
+      theme: 'kkm-purple',
+      items: [
+        'Demonstrates consistent hand dominance during tabletop tasks',
+        'Holds pencil with functional tripod / dynamic grasp',
+        'Uses non-dominant hand effectively to stabilize paper/object',
+        'Traces straight, curved, and zig-zag lines accurately',
+        'Copies basic pre-writing shapes (circle, cross, square, triangle)',
+        'Colours within boundaries with controlled pencil pressure',
+        'Cuts along straight and curved lines using scissors safely',
+        'Strings medium/small beads smoothly using bilateral coordination',
+        'Manipulates small objects (pegs, coins, buttons) with pincer grasp',
+        'Builds tower or simple structures with blocks accurately',
+        'Writes own first name legibly',
+        'Copies letters and numbers with appropriate sizing and spacing'
+      ]
+    },
+    {
+      id: 'sensory_integration',
+      number: 4,
+      title: '4. Sensory Integration',
+      icon: '🌈',
+      theme: 'kkm-pink',
+      items: [
+        'Tolerates varied tactile textures (playdough, sand, glue, paint)',
+        'Demonstrates appropriate response to auditory stimuli / classroom noise',
+        'Tolerates movement / vestibular activities without fear or over-seeking',
+        'Regulates proprioceptive force (appropriate pencil and object pressure)',
+        'Maintains visual attention and tracks moving/stationary targets',
+        'Sustains calm alert state suitable for seated tabletop tasks',
+        'Transitions between sensory environments without distress'
+      ]
+    },
+    {
+      id: 'adl',
+      number: 5,
+      title: '5. Activities of Daily Living',
+      icon: '👕',
+      theme: 'kkm-teal',
+      items: [
+        'Puts on T-shirt / school uniform top independently',
+        'Takes off T-shirt / school uniform top independently',
+        'Puts on trousers / skirt independently',
+        'Takes off trousers / skirt independently',
+        'Fastens and unfastens large/medium buttons',
+        'Zips and unzips zippers on bag or clothing',
+        'Puts on socks correctly (heel positioned properly)',
+        'Puts on school shoes on correct left/right feet',
+        'Fastens shoe Velcro straps or ties shoelaces',
+        'Uses spoon and fork cleanly without excessive spilling',
+        'Drinks from an open cup or water bottle cleanly',
+        'Opens and closes lunchbox / food containers independently',
+        'Opens water bottle cap independently',
+        'Indicates toileting needs in time before accidents',
+        'Manages clothing (pulling down/up) during toileting',
+        'Completes wiping / washing after toileting',
+        'Flushes toilet after use',
+        'Washes and dries hands with soap properly',
+        'Brushes teeth with minimal supervision or independently',
+        'Wipes nose / uses tissue appropriately',
+        'Combs hair and tidies personal appearance',
+        'Packs and zips school bag independently',
+        'Unpacks books and stationery from school bag',
+        'Opens and closes pencil case',
+        'Keeps personal belongings in designated place',
+        'Follows classroom hygiene and snack-time routines',
+        'Recognizes and looks after own personal belongings'
+      ]
+    },
+    {
+      id: 'cognitive',
+      number: 6,
+      title: '6. Cognitive Skills',
+      icon: '🧠',
+      theme: 'kkm-orange',
+      items: [
+        'Matches and sorts objects by colour, shape, and size',
+        'Identifies basic colours and geometric shapes accurately',
+        'Counts objects with 1-to-1 correspondence (up to 10+)',
+        'Recognizes letters of the alphabet and own printed name',
+        'Completes age-appropriate puzzles (8-12+ pieces)',
+        'Follows 2- to 3-step sequential instructions',
+        'Demonstrates basic problem-solving during play and tasks',
+        'Sustains attention on structured tabletop task for 10-15 minutes',
+        'Understands basic spatial/time concepts (in/on/under, before/after)'
+      ]
+    },
+    {
+      id: 'behaviour',
+      number: 7,
+      title: '7. Behaviour',
+      icon: '🤝',
+      theme: 'kkm-green',
+      spanFull: true,
+      items: [
+        'Separates from caregiver appropriately at start of session',
+        'Follows therapist instructions and structured session rules',
+        'Takes turns and shares therapy materials appropriately',
+        'Manages frustration and accepts redirection/correction calmly',
+        'Completes assigned task before moving to preferred activity'
+      ]
+    }
+  ]
+};
+
+</script>
+  <script>
+/**
+ * PediOT SOAP AI — Clinical SOAP Note Generator
+ * Supports both Google Gemini API (when configured) and a built-in
+ * offline Paediatric OT Clinical Reasoning Engine (no API key required).
+ */
+
+window.SOAP_ENGINE = (function () {
+  function groupFindings(assessments, components) {
+    const achieved = [];
+    const assist = [];
+    const needs = [];
+    const summaryByComponent = [];
+
+    components.forEach((comp) => {
+      const compMap = assessments[comp.id] || {};
+      const compAchieved = [];
+      const compAssist = [];
+      const compNeeds = [];
+
+      comp.items.forEach((label, idx) => {
+        const status = compMap[idx];
+        if (!status) return;
+        if (status === 'achieved') {
+          achieved.push({ comp: comp.title, label });
+          compAchieved.push(label);
+        } else if (status === 'assist') {
+          assist.push({ comp: comp.title, label });
+          compAssist.push(label);
+        } else if (status === 'needs') {
+          needs.push({ comp: comp.title, label });
+          compNeeds.push(label);
+        }
+      });
+
+      const totalAssessed = compAchieved.length + compAssist.length + compNeeds.length;
+      if (totalAssessed > 0) {
+        summaryByComponent.push({
+          title: comp.title,
+          totalItems: comp.items.length,
+          totalAssessed,
+          achieved: compAchieved,
+          assist: compAssist,
+          needs: compNeeds
+        });
+      }
+    });
+
+    return { achieved, assist, needs, summaryByComponent };
+  }
+
+  function buildInterventionSuggestions(summaryByComponent, parentConcerns, observations) {
+    const plans = [];
+    const compTitlesWithGaps = summaryByComponent
+      .filter((c) => c.assist.length > 0 || c.needs.length > 0)
+      .map((c) => c.title);
+
+    if (compTitlesWithGaps.some((t) => t.includes('Gross Motor') || t.includes('Postural'))) {
+      plans.push('Core strengthening, postural endurance, and dynamic balance activities (e.g., animal walks, therapy ball tasks, single-leg stance games) to support upright seated tolerance.');
+    }
+    if (compTitlesWithGaps.some((t) => t.includes('Fine Motor'))) {
+      plans.push('In-hand manipulation, bilateral coordination, scissor-skills grading, and tripod grasp facilitation using multisensory pre-writing/handwriting tasks.');
+    }
+    if (compTitlesWithGaps.some((t) => t.includes('Sensory'))) {
+      plans.push('Sensory modulation and regulation strategies (proprioceptive warm-up, structured sensory breaks, graded tactile exposure) prior to tabletop work.');
+    }
+    if (compTitlesWithGaps.some((t) => t.includes('Activities of Daily Living'))) {
+      plans.push('Task-specific ADL training using backward/forward chaining and visual schedules for dressing, fasteners, container opening, and school hygiene routines.');
+    }
+    if (compTitlesWithGaps.some((t) => t.includes('Cognitive'))) {
+      plans.push('Structured tabletop cognitive tasks targeting sustained attention, 2-3 step sequencing, matching/sorting, and visual-perceptual problem-solving.');
+    }
+    if (compTitlesWithGaps.some((t) => t.includes('Behaviour')) || observations.includes('Difficulty with transitions') || observations.includes('Poor frustration tolerance')) {
+      plans.push('Positive behaviour support using visual timers, first-then boards, clear expectations, and graded task demands to build frustration tolerance and smooth transitions.');
+    }
+
+    if (parentConcerns.length > 0 && !parentConcerns.includes('No new concerns reported')) {
+      plans.push('Caregiver coaching and home program carryover addressing reported concerns (' + parentConcerns.join(', ') + ').');
+    }
+
+    if (plans.length === 0) {
+      plans.push('Continue graded school readiness consolidation activities and periodic functional monitoring.');
+    }
+    return plans;
+  }
+
+  function generateTemplateSOAP(payload) {
+    const {
+      unitDisplay,
+      patientName,
+      ic,
+      age,
+      gender,
+      diagnosis,
+      therapist,
+      program,
+      sessionFocus,
+      observations,
+      parentConcerns,
+      assessments,
+      therapistNotes,
+      components
+    } = payload;
+
+    const today = new Date().toLocaleDateString('en-MY', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
+
+    const grouped = groupFindings(assessments, components);
+    const totalDocumented = grouped.achieved.length + grouped.assist.length + grouped.needs.length;
+
+    const lines = [];
+    lines.push('OCCUPATIONAL THERAPY CLINICAL SOAP NOTE (' + unitDisplay.toUpperCase() + ')');
+    lines.push('====================================================================');
+    lines.push('Date: ' + today + ' | Therapist: ' + (therapist || '-') + ' | Program: ' + (program || 'School Readiness'));
+    lines.push('Patient: ' + (patientName || 'Not specified') + (ic ? ' (IC/MyKid: ' + ic + ')' : ''));
+    lines.push('Age / Gender: ' + (age || '-') + ' / ' + (gender || '-') + ' | Diagnosis: ' + (diagnosis || 'Not specified'));
+    lines.push('Session Focus: ' + (sessionFocus || 'School Readiness Intervention'));
+    lines.push('');
+
+    // S - SUBJECTIVE
+    lines.push('S - SUBJECTIVE');
+    if (parentConcerns.length > 0) {
+      if (parentConcerns.includes('No new concerns reported') && parentConcerns.length === 1) {
+        lines.push('- Caregiver reported no new functional concerns since the previous session.');
+      } else {
+        lines.push('- Caregiver / Parent Concerns: ' + parentConcerns.join('; ') + '.');
+      }
+    } else {
+      lines.push('- Caregiver report: Not formally obtained / no additional concerns documented.');
+    }
+    if (observations.includes('Accompanied by caregiver')) {
+      lines.push('- Patient attended session accompanied by caregiver.');
+    }
+    if (therapistNotes && therapistNotes.trim()) {
+      lines.push('- Session Context & Caregiver Input: ' + therapistNotes.trim());
+    }
+    lines.push('');
+
+    // O - OBJECTIVE
+    lines.push('O - OBJECTIVE');
+    if (observations.length > 0) {
+      lines.push('- General Clinical Observations: ' + observations.join(', ') + '.');
+    } else {
+      lines.push('- General Clinical Observations: Observed during structured paediatric OT session.');
+    }
+
+    if (totalDocumented > 0) {
+      lines.push('- KKM School Readiness Assessment (' + totalDocumented + '/70 items documented):');
+      grouped.summaryByComponent.forEach((comp) => {
+        lines.push('  * ' + comp.title + ' (' + comp.totalAssessed + '/' + comp.totalItems + ' assessed):');
+        if (comp.achieved.length > 0) {
+          lines.push('    - Achieved / Independent: ' + comp.achieved.join('; ') + '.');
+        }
+        if (comp.assist.length > 0) {
+          lines.push('    - Emerging / With Assistance: ' + comp.assist.join('; ') + '.');
+        }
+        if (comp.needs.length > 0) {
+          lines.push('    - Needs Support / Dependent: ' + comp.needs.join('; ') + '.');
+        }
+      });
+    } else {
+      lines.push('- KKM School Readiness Assessment: No specific checklist items selected for this session.');
+    }
+    lines.push('');
+
+    // A - ASSESSMENT & CLINICAL REASONING
+    lines.push('A - ASSESSMENT & CLINICAL REASONING');
+    const strengthAreas = grouped.summaryByComponent
+      .filter((c) => c.achieved.length > 0)
+      .map((c) => c.title.replace(/^\d+\.\s*/, ''));
+    const gapAreas = grouped.summaryByComponent
+      .filter((c) => c.assist.length > 0 || c.needs.length > 0)
+      .map((c) => c.title.replace(/^\d+\.\s*/, ''));
+
+    if (totalDocumented > 0) {
+      lines.push(
+        '- Summary Profile: Out of ' + totalDocumented + ' assessed KKM School Readiness items, patient achieved ' +
+        grouped.achieved.length + ' independently, required assistance/prompting in ' + grouped.assist.length +
+        ', and demonstrated significant support needs in ' + grouped.needs.length + '.'
+      );
+    }
+    if (strengthAreas.length > 0) {
+      lines.push('- Functional Strengths: Relative competency noted in ' + strengthAreas.join(', ') + '.');
+    }
+    if (gapAreas.length > 0) {
+      lines.push(
+        '- Performance Barriers: Functional limitations in ' + gapAreas.join(', ') +
+        ' currently impact classroom readiness, task participation, and age-appropriate independence.'
+      );
+    } else if (totalDocumented === 0) {
+      lines.push('- Clinical Impression: Patient demonstrates ongoing need for structured paediatric occupational therapy targeting foundational school readiness skills.');
+    }
+
+    if (observations.some((o) => ['Easily distracted', 'Required frequent redirection', 'Poor frustration tolerance', 'Difficulty with transitions'].includes(o))) {
+      lines.push('- Participation Factors: Behavioural/attentional regulation demands (' +
+        observations.filter((o) => ['Easily distracted', 'Required frequent redirection', 'Poor frustration tolerance', 'Difficulty with transitions', 'Fatigued easily'].includes(o)).join(', ') +
+        ') influence task endurance and consistency of skill execution.');
+    }
+    lines.push('');
+
+    // P - PLAN
+    lines.push('P - PLAN (THERAPY AIMS & INTERVENTION)');
+    lines.push('1. Therapy Aims:');
+    if (gapAreas.length > 0) {
+      lines.push('   - Improve functional independence and skill consistency across ' + gapAreas.join(', ') + ' within structured preschool/school-simulated tasks.');
+    } else {
+      lines.push('   - Consolidate foundational motor, sensory, cognitive, and self-care readiness skills for school transition.');
+    }
+    lines.push('2. Intervention Strategies:');
+    const suggestions = buildInterventionSuggestions(grouped.summaryByComponent, parentConcerns, observations);
+    suggestions.forEach((s) => {
+      lines.push('   - ' + s);
+    });
+    lines.push('3. Follow-up & Home Program:');
+    lines.push('   - Caregiver briefed on home practice routines and environmental structuring.');
+    lines.push('   - Continue OT follow-up at ' + unitDisplay + '; review progress on documented KKM readiness targets in next session.');
+
+    return lines.join('\n');
+  }
+
+  function buildGeminiPrompt(payload) {
+    const grouped = groupFindings(payload.assessments, payload.components);
+    return [
+      'You are an experienced Malaysian Ministry of Health (KKM) Paediatric Occupational Therapist.',
+      'Write a concise, clinically sound, hospital-ready Occupational Therapy SOAP Note in professional English.',
+      'Do NOT invent assessment results that were not provided.',
+      '',
+      '=== CLIENT & SESSION ===',
+      'Unit: ' + payload.unitDisplay,
+      'Patient Name: ' + (payload.patientName || 'Not specified'),
+      'IC/MyKid: ' + (payload.ic || 'Not specified'),
+      'Age: ' + (payload.age || 'Not specified') + ' | Gender: ' + (payload.gender || 'Not specified'),
+      'Diagnosis: ' + (payload.diagnosis || 'Not specified'),
+      'Therapist: ' + (payload.therapist || 'Not specified') + ' | Program: ' + (payload.program || 'School Readiness'),
+      'Session Focus: ' + (payload.sessionFocus || 'School Readiness Intervention'),
+      '',
+      '=== CLINICAL OBSERVATIONS ===',
+      payload.observations.length ? payload.observations.join(', ') : 'None selected',
+      '',
+      '=== PARENT CONCERNS ===',
+      payload.parentConcerns.length ? payload.parentConcerns.join(', ') : 'None reported',
+      '',
+      '=== KKM SCHOOL READINESS ASSESSMENT ===',
+      JSON.stringify(grouped.summaryByComponent, null, 2),
+      '',
+      '=== THERAPIST NOTES ===',
+      payload.therapistNotes || 'None',
+      '',
+      'Format clearly with sections: S - SUBJECTIVE, O - OBJECTIVE, A - ASSESSMENT & CLINICAL REASONING, P - PLAN (Therapy Aims, Intervention, Home Program & Follow-up).'
+    ].join('\n');
+  }
+
+  async function generateWithGemini(payload, apiKey, model) {
+    const structuredPrompt = buildGeminiPrompt(payload);
+
+    const chosenModel = model || 'gemini-2.5-flash';
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+      encodeURIComponent(chosenModel) + ':generateContent?key=' + encodeURIComponent(apiKey);
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: structuredPrompt }] }],
+        generationConfig: { temperature: 0.35 }
+      })
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      throw new Error('Gemini API error (' + response.status + '): ' + errText);
+    }
+
+    const data = await response.json();
+    const text = data &&
+      data.candidates &&
+      data.candidates[0] &&
+      data.candidates[0].content &&
+      data.candidates[0].content.parts &&
+      data.candidates[0].content.parts.map((p) => p.text || '').join('');
+
+    if (!text) {
+      throw new Error('Empty response from Gemini API');
+    }
+    return text.trim();
+  }
+
+  return {
+    groupFindings,
+    buildGeminiPrompt,
+    generateTemplateSOAP,
+    generateWithGemini
+  };
+})();
+
+</script>
+  <script>
+/**
+ * PediOT SOAP AI — Application Controller & Local Storage Persistence
+ */
+
+(function () {
+  const DATA = window.PEDIOT_DATA;
+  const SOAP = window.SOAP_ENGINE;
+
+  const STORAGE_KEYS = {
+    CONFIG: 'pediot_config_v1',
+    PATIENTS: 'pediot_patients_v1',
+    SESSIONS: 'pediot_sessions_v1'
+  };
+
+  function hasGasBackend() {
+    return typeof window.google !== 'undefined' && window.google.script && window.google.script.run;
+  }
+
+  function runGas(fnName, arg) {
+    return new Promise((resolve, reject) => {
+      window.google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(reject)[fnName](arg);
+    });
+  }
+
+  const state = {
+    config: loadConfig(),
+    selectedTherapist: null,
+    selectedProgram: null,
+    observations: new Set(),
+    parentConcerns: new Set(),
+    assessments: {}, // { [componentId]: { [itemIdx]: 'achieved' | 'assist' | 'needs' } }
+    activeKkmComponentId: null,
+    remoteSessionsCache: []
+  };
+
+  // ---------- Storage Helpers ----------
+  function loadConfig() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.CONFIG);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          ...DATA.defaultConfig,
+          ...parsed,
+          therapists: Array.isArray(parsed.therapists) && parsed.therapists.length
+            ? parsed.therapists
+            : DATA.defaultConfig.therapists
+        };
+      }
+    } catch (e) {
+      console.warn('Config load fallback:', e);
+    }
+    return JSON.parse(JSON.stringify(DATA.defaultConfig));
+  }
+
+  function saveConfig(cfg) {
+    state.config = cfg;
+    localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(cfg));
+  }
+
+  function loadPatients() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.PATIENTS) || '{}');
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function savePatients(map) {
+    localStorage.setItem(STORAGE_KEYS.PATIENTS, JSON.stringify(map));
+  }
+
+  function loadSessions() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSIONS) || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveSessions(list) {
+    localStorage.setItem(STORAGE_KEYS.SESSIONS, JSON.stringify(list));
+  }
+
+  // ---------- UI Helpers ----------
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+  }
+
+  function normalizeIC(val) {
+    return (val || '').replace(/\D/g, '').slice(0, 12);
+  }
+
+  function inferFromMalaysianIC(digits) {
+    if (digits.length !== 12) return null;
+    const yy = parseInt(digits.slice(0, 2), 10);
+    const mm = parseInt(digits.slice(2, 4), 10);
+    const dd = parseInt(digits.slice(4, 6), 10);
+    const lastDigit = parseInt(digits.slice(11, 12), 10);
+    if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return null;
+
+    const now = new Date();
+    const currentYear2 = now.getFullYear() % 100;
+    const fullYear = yy <= currentYear2 ? 2000 + yy : 1900 + yy;
+    const dob = new Date(fullYear, mm - 1, dd);
+    if (isNaN(dob.getTime()) || dob > now) return null;
+
+    let years = now.getFullYear() - dob.getFullYear();
+    let months = now.getMonth() - dob.getMonth();
+    if (now.getDate() < dob.getDate()) months -= 1;
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+
+    return {
+      ageText: years + ' y/o ' + months + ' m/o',
+      gender: lastDigit % 2 === 0 ? 'Female' : 'Male'
+    };
+  }
+
+  function countDocumentedItems() {
+    let total = 0;
+    DATA.kkmComponents.forEach((comp) => {
+      const m = state.assessments[comp.id] || {};
+      total += Object.keys(m).length;
+    });
+    return total;
+  }
+
+  function updateStatusAndCounts() {
+    const documented = countDocumentedItems();
+    $('stat-documented-items').textContent = documented;
+
+    // Update component cards
+    DATA.kkmComponents.forEach((comp) => {
+      const countEl = $('kkm-count-' + comp.id);
+      const fillEl = $('kkm-fill-' + comp.id);
+      if (!countEl || !fillEl) return;
+      const done = Object.keys(state.assessments[comp.id] || {}).length;
+      countEl.textContent = done + '/' + comp.items.length + ' documented';
+      fillEl.style.width = Math.round((done / comp.items.length) * 100) + '%';
+    });
+
+    const banner = $('soap-status-banner');
+    const soapText = $('soap-output').value.trim();
+    if (soapText) {
+      banner.textContent = '✅ SOAP note ready. Review clinical accuracy before Save & Sync or Copy.';
+    } else if (documented > 0 || state.observations.size > 0 || state.parentConcerns.size > 0) {
+      banner.textContent = '✨ ' + documented + ' KKM items documented. Click "Generate AI Clinical SOAP" when ready.';
+    } else {
+      banner.textContent = '⭐ Select assessment findings to begin.';
+    }
+
+    updateWordCount();
+  }
+
+  function updateWordCount() {
+    const text = $('soap-output').value.trim();
+    const words = text ? text.split(/\s+/).length : 0;
+    $('soap-word-count').textContent = words + (words === 1 ? ' word' : ' words');
+  }
+
+  // ---------- Screen Navigation ----------
+  function showScreen(screenId) {
+    ['screen-therapist', 'screen-program', 'screen-workspace'].forEach((id) => {
+      $(id).classList.toggle('hidden', id !== screenId);
+    });
+  }
+
+  function applyUnitLabels() {
+    const fullSub = state.config.unitName + ' • ' + state.config.hospitalName;
+    $('login-unit-subtitle').textContent = fullSub;
+    $('program-unit-subtitle').textContent = fullSub;
+    const progName = state.selectedProgram ? state.selectedProgram.name : 'School Readiness';
+    $('topbar-subtitle').textContent = state.config.hospitalName + ' • ' + progName;
+  }
+
+  function renderTherapistScreen() {
+    applyUnitLabels();
+    const grid = $('therapist-grid');
+    grid.innerHTML = '';
+    state.config.therapists.forEach((t) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'therapist-card';
+      btn.innerHTML =
+        '<span class="therapist-avatar">' + (t.avatar || '👩‍⚕️') + '</span>' +
+        '<span class="therapist-name">' + escapeHtml(t.name) + '</span>' +
+        '<span class="therapist-role">' + escapeHtml(t.role || 'Pediatric OT') + '</span>';
+      btn.addEventListener('click', () => {
+        state.selectedTherapist = t;
+        $('welcome-therapist').textContent = 'Welcome, ' + t.name + ' 🌈';
+        renderProgramScreen();
+        showScreen('screen-program');
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderProgramScreen() {
+    applyUnitLabels();
+    const grid = $('program-grid');
+    grid.innerHTML = '';
+    DATA.programs.forEach((p) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'program-card' + (p.active ? ' active' : '');
+      btn.innerHTML =
+        '<span class="program-icon">' + p.icon + '</span>' +
+        '<span class="program-name">' + escapeHtml(p.name) + '</span>' +
+        '<span class="program-status">' + escapeHtml(p.status) + '</span>';
+      btn.addEventListener('click', () => {
+        if (!p.active) {
+          showToast(p.name + ' module is coming soon.');
+          return;
+        }
+        state.selectedProgram = p;
+        enterWorkspace();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function enterWorkspace() {
+    applyUnitLabels();
+    $('topbar-therapist-name').textContent = state.selectedTherapist.name;
+    $('input-therapist').value = state.selectedTherapist.name;
+    $('input-program').value = state.selectedProgram.name;
+    renderLast3Sessions();
+    showScreen('screen-workspace');
+  }
+
+  // ---------- Render Workspace Controls ----------
+  function initWorkspaceControls() {
+    // Session Focus options
+    const focusSel = $('select-session-focus');
+    focusSel.innerHTML = '';
+    DATA.sessionFocusOptions.forEach((opt) => {
+      const o = document.createElement('option');
+      o.value = opt;
+      o.textContent = opt;
+      focusSel.appendChild(o);
+    });
+
+    // Clinical Observations chips
+    renderChipGroup('obs-chips', DATA.clinicalObservations, state.observations);
+    // Parent Concerns chips
+    renderChipGroup('concern-chips', DATA.parentConcerns, state.parentConcerns);
+
+    // KKM 7 Component Cards
+    const grid = $('kkm-grid');
+    grid.innerHTML = '';
+    DATA.kkmComponents.forEach((comp) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'kkm-card ' + comp.theme + (comp.spanFull ? ' span-2' : '');
+      card.innerHTML =
+        '<div class="kkm-card-top">' +
+          '<span class="kkm-icon">' + comp.icon + '</span>' +
+          '<span class="kkm-arrow">↗</span>' +
+        '</div>' +
+        '<div class="kkm-title">' + escapeHtml(comp.title) + '</div>' +
+        '<div class="kkm-count" id="kkm-count-' + comp.id + '">0/' + comp.items.length + ' documented</div>' +
+        '<div class="kkm-progress-track"><div class="kkm-progress-fill" id="kkm-fill-' + comp.id + '"></div></div>';
+      card.addEventListener('click', () => openKkmModal(comp.id));
+      grid.appendChild(card);
+    });
+  }
+
+  function renderChipGroup(containerId, items, targetSet) {
+    const container = $(containerId);
+    container.innerHTML = '';
+    items.forEach((label) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip-btn' + (targetSet.has(label) ? ' selected' : '');
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        if (targetSet.has(label)) {
+          targetSet.delete(label);
+        } else {
+          targetSet.add(label);
+        }
+        btn.classList.toggle('selected');
+        updateStatusAndCounts();
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  // ---------- KKM Component Modal ----------
+  function openKkmModal(compId) {
+    const comp = DATA.kkmComponents.find((c) => c.id === compId);
+    if (!comp) return;
+    state.activeKkmComponentId = compId;
+    $('modal-kkm-title').textContent = comp.icon + ' ' + comp.title;
+    renderKkmModalBody(comp);
+    $('modal-kkm').classList.remove('hidden');
+  }
+
+  function renderKkmModalBody(comp) {
+    const body = $('modal-kkm-body');
+    body.innerHTML = '';
+    const compMap = state.assessments[comp.id] || {};
+
+    comp.items.forEach((itemLabel, idx) => {
+      const current = compMap[idx] || '';
+      const row = document.createElement('div');
+      row.className = 'assess-item';
+
+      const labelEl = document.createElement('div');
+      labelEl.className = 'assess-item-label';
+      labelEl.textContent = (idx + 1) + '. ' + itemLabel;
+
+      const group = document.createElement('div');
+      group.className = 'assess-rating-group';
+
+      const statuses = [
+        { key: 'achieved', text: '✓ Achieved', cls: 'active-achieved' },
+        { key: 'assist', text: '◐ With Assist', cls: 'active-assist' },
+        { key: 'needs', text: '✕ Needs Support', cls: 'active-needs' }
+      ];
+
+      statuses.forEach((st) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rate-btn' + (current === st.key ? ' ' + st.cls : '');
+        b.textContent = st.text;
+        b.addEventListener('click', () => {
+          if (!state.assessments[comp.id]) state.assessments[comp.id] = {};
+          if (state.assessments[comp.id][idx] === st.key) {
+            delete state.assessments[comp.id][idx];
+          } else {
+            state.assessments[comp.id][idx] = st.key;
+          }
+          renderKkmModalBody(comp);
+          updateStatusAndCounts();
+        });
+        group.appendChild(b);
+      });
+
+      row.appendChild(labelEl);
+      row.appendChild(group);
+      body.appendChild(row);
+    });
+  }
+
+  // ---------- Patient Fetch / Reset / Sessions ----------
+  async function fetchPatientByIC() {
+    const icDigits = normalizeIC($('input-ic').value);
+    if (!icDigits) {
+      showToast('Enter Patient IC / MyKid first.');
+      return;
+    }
+    $('input-ic').value = icDigits;
+
+    if (hasGasBackend()) {
+      try {
+        showToast('🔍 Fetching from Google Sheets...');
+        const res = await runGas('fetchPatientAndSessions', icDigits);
+        state.remoteSessionsCache = Array.isArray(res.sessions) ? res.sessions : [];
+        if (res.patient) {
+          $('input-name').value = res.patient.name || '';
+          $('input-age').value = res.patient.age || '';
+          $('input-gender').value = res.patient.gender || '';
+          $('input-diagnosis').value = res.patient.diagnosis || '';
+          showToast('Loaded profile from Google Sheets for ' + (res.patient.name || icDigits));
+          renderLast3Sessions();
+          return;
+        }
+      } catch (err) {
+        console.warn('GAS fetch fallback:', err);
+      }
+    }
+
+    const patients = loadPatients();
+    const record = patients[icDigits];
+    if (record) {
+      $('input-name').value = record.name || '';
+      $('input-age').value = record.age || '';
+      $('input-gender').value = record.gender || '';
+      $('input-diagnosis').value = record.diagnosis || '';
+      showToast('Loaded profile for ' + (record.name || icDigits));
+    } else {
+      const inferred = inferFromMalaysianIC(icDigits);
+      if (inferred) {
+        if (!$('input-age').value.trim()) $('input-age').value = inferred.ageText;
+        if (!$('input-gender').value) $('input-gender').value = inferred.gender;
+        showToast('New patient — auto-filled Age & Gender from IC/MyKid.');
+      } else {
+        showToast('No saved profile found for this IC/MyKid. Ready for new entry.');
+      }
+    }
+    renderLast3Sessions();
+  }
+
+  function resetClientForm() {
+    $('input-ic').value = '';
+    $('input-name').value = '';
+    $('input-age').value = '';
+    $('input-gender').value = '';
+    $('input-diagnosis').value = '';
+    $('input-therapist-notes').value = '';
+    $('soap-output').value = '';
+    state.observations.clear();
+    state.parentConcerns.clear();
+    state.assessments = {};
+    state.remoteSessionsCache = [];
+    renderChipGroup('obs-chips', DATA.clinicalObservations, state.observations);
+    renderChipGroup('concern-chips', DATA.parentConcerns, state.parentConcerns);
+    renderLast3Sessions();
+    updateStatusAndCounts();
+    showToast('Ready for new client.');
+  }
+
+  function getSessionsForCurrentIC() {
+    const icDigits = normalizeIC($('input-ic').value);
+    if (!icDigits) return [];
+    if (hasGasBackend() && state.remoteSessionsCache.length > 0) {
+      return state.remoteSessionsCache
+        .filter((s) => s.ic === icDigits)
+        .sort((a, b) => b.createdAt - a.createdAt);
+    }
+    const all = loadSessions();
+    return all.filter((s) => s.ic === icDigits).sort((a, b) => b.createdAt - a.createdAt);
+  }
+
+  function renderLast3Sessions() {
+    const container = $('last-session-slots');
+    container.innerHTML = '';
+    const matching = getSessionsForCurrentIC().slice(0, 3);
+
+    for (let i = 0; i < 3; i++) {
+      const sess = matching[i];
+      if (sess) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'session-pill filled';
+        btn.textContent = new Date(sess.createdAt).toLocaleDateString('en-MY', {
+          day: '2-digit',
+          month: 'short',
+          year: '2-digit'
+        });
+        btn.title = 'Click to view this session note';
+        btn.addEventListener('click', () => {
+          $('soap-output').value = sess.soapText;
+          updateStatusAndCounts();
+          showToast('Loaded session from ' + btn.textContent);
+        });
+        container.appendChild(btn);
+      } else {
+        const span = document.createElement('span');
+        span.className = 'session-pill';
+        span.textContent = 'Empty';
+        container.appendChild(span);
+      }
+    }
+  }
+
+  async function saveCurrentSession() {
+    const icDigits = normalizeIC($('input-ic').value);
+    const name = $('input-name').value.trim();
+    const soapText = $('soap-output').value.trim();
+
+    if (!icDigits && !name) {
+      showToast('Please enter Patient IC/MyKid or Patient Name before saving.');
+      return;
+    }
+    if (!soapText) {
+      showToast('Generate or write a SOAP note first before saving.');
+      return;
+    }
+
+    const patientKey = icDigits || name.toUpperCase();
+    const patients = loadPatients();
+    patients[patientKey] = {
+      ic: patientKey,
+      name: name || 'Unnamed Patient',
+      age: $('input-age').value.trim(),
+      gender: $('input-gender').value,
+      diagnosis: $('input-diagnosis').value.trim(),
+      updatedAt: Date.now()
+    };
+    savePatients(patients);
+
+    const grouped = SOAP.groupFindings(state.assessments, DATA.kkmComponents);
+    const sessionObj = {
+      id: 'sess_' + Date.now(),
+      ic: patientKey,
+      patientName: name || 'Unnamed Patient',
+      age: $('input-age').value.trim(),
+      gender: $('input-gender').value,
+      diagnosis: $('input-diagnosis').value.trim(),
+      therapist: state.selectedTherapist ? state.selectedTherapist.name : '',
+      program: state.selectedProgram ? state.selectedProgram.name : 'School Readiness',
+      sessionFocus: $('select-session-focus').value,
+      observations: Array.from(state.observations),
+      parentConcerns: Array.from(state.parentConcerns),
+      assessments: JSON.parse(JSON.stringify(state.assessments)),
+      stats: {
+        documented: countDocumentedItems(),
+        achieved: grouped.achieved.length,
+        assist: grouped.assist.length,
+        needs: grouped.needs.length
+      },
+      therapistNotes: $('input-therapist-notes').value.trim(),
+      soapText: soapText,
+      createdAt: Date.now()
+    };
+
+    const sessions = loadSessions();
+    sessions.push(sessionObj);
+    saveSessions(sessions);
+
+    if (hasGasBackend()) {
+      try {
+        showToast('📌 Syncing to Google Sheets...');
+        const res = await runGas('saveSessionRecord', sessionObj);
+        if (res && Array.isArray(res.sessions)) {
+          state.remoteSessionsCache = res.sessions;
+        }
+        renderLast3Sessions();
+        showToast('📌 Saved & synced to Google Sheets!');
+        return;
+      } catch (err) {
+        console.warn('GAS save fallback:', err);
+      }
+    }
+
+    renderLast3Sessions();
+    showToast('📌 Session saved & synced locally!');
+  }
+
+  // ---------- Generate SOAP ----------
+  async function handleGenerateSOAP() {
+    const btn = $('btn-generate-soap');
+    btn.disabled = true;
+    btn.textContent = '⏳ Generating Clinical OT SOAP Note...';
+
+    const payload = {
+      unitDisplay: state.config.unitName + ' (' + state.config.hospitalName + ')',
+      patientName: $('input-name').value.trim(),
+      ic: normalizeIC($('input-ic').value),
+      age: $('input-age').value.trim(),
+      gender: $('input-gender').value,
+      diagnosis: $('input-diagnosis').value.trim(),
+      therapist: state.selectedTherapist ? state.selectedTherapist.name : '',
+      program: state.selectedProgram ? state.selectedProgram.name : 'School Readiness',
+      sessionFocus: $('select-session-focus').value,
+      observations: Array.from(state.observations),
+      parentConcerns: Array.from(state.parentConcerns),
+      assessments: state.assessments,
+      therapistNotes: $('input-therapist-notes').value.trim(),
+      components: DATA.kkmComponents
+    };
+
+    try {
+      let note = '';
+      if (state.config.geminiApiKey && state.config.geminiApiKey.trim()) {
+        try {
+          note = await SOAP.generateWithGemini(
+            payload,
+            state.config.geminiApiKey.trim(),
+            state.config.geminiModel
+          );
+          showToast('✨ Clinical SOAP generated with Gemini AI!');
+        } catch (apiErr) {
+          console.warn('Gemini fallback triggered:', apiErr);
+          note = SOAP.generateTemplateSOAP(payload);
+          showToast('Gemini unavailable — generated via built-in clinical SOAP engine.');
+        }
+      } else if (hasGasBackend()) {
+        try {
+          const res = await runGas('generateGeminiSoapServer', SOAP.buildGeminiPrompt(payload));
+          if (res && res.ok && res.text) {
+            note = res.text;
+            showToast('✨ Clinical SOAP generated with Gemini AI!');
+          } else {
+            note = SOAP.generateTemplateSOAP(payload);
+            showToast('✨ Clinical OT SOAP note generated!');
+          }
+        } catch (gasErr) {
+          console.warn('GAS Gemini fallback:', gasErr);
+          note = SOAP.generateTemplateSOAP(payload);
+          showToast('✨ Clinical OT SOAP note generated!');
+        }
+      } else {
+        note = SOAP.generateTemplateSOAP(payload);
+        showToast('✨ Clinical OT SOAP note generated!');
+      }
+      $('soap-output').value = note;
+      updateStatusAndCounts();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '✨ Generate AI Clinical SOAP ✨';
+    }
+  }
+
+  // ---------- Compare & All Sessions Modals ----------
+  function openCompareModal() {
+    const icDigits = normalizeIC($('input-ic').value);
+    const matches = getSessionsForCurrentIC();
+    const body = $('modal-sessions-body');
+    $('modal-sessions-title').textContent = '📊 Compare Sessions';
+
+    if (!icDigits || matches.length === 0) {
+      body.innerHTML = '<p style="font-size:13px; color:#64748b;">No previous saved sessions found for this Patient IC/MyKid to compare.</p>';
+      $('modal-sessions').classList.remove('hidden');
+      return;
+    }
+
+    const latest = matches[0];
+    const currentGrouped = SOAP.groupFindings(state.assessments, DATA.kkmComponents);
+    const currentDoc = countDocumentedItems();
+
+    body.innerHTML =
+      '<div class="compare-grid">' +
+        '<div class="history-card">' +
+          '<div class="history-head"><strong>Previous Saved (' + formatDate(latest.createdAt) + ')</strong></div>' +
+          '<p style="font-size:12px; margin-bottom:8px;">Documented: <strong>' + (latest.stats ? latest.stats.documented : 0) + '/70</strong> | ' +
+          'Achieved: <strong>' + (latest.stats ? latest.stats.achieved : 0) + '</strong> | ' +
+          'Assist: <strong>' + (latest.stats ? latest.stats.assist : 0) + '</strong> | ' +
+          'Needs Support: <strong>' + (latest.stats ? latest.stats.needs : 0) + '</strong></p>' +
+          '<pre style="white-space:pre-wrap; font-family:inherit; font-size:11.5px; color:#334155;">' + escapeHtml(latest.soapText) + '</pre>' +
+        '</div>' +
+        '<div class="history-card">' +
+          '<div class="history-head"><strong>Current Session (Draft)</strong></div>' +
+          '<p style="font-size:12px; margin-bottom:8px;">Documented: <strong>' + currentDoc + '/70</strong> | ' +
+          'Achieved: <strong>' + currentGrouped.achieved.length + '</strong> | ' +
+          'Assist: <strong>' + currentGrouped.assist.length + '</strong> | ' +
+          'Needs Support: <strong>' + currentGrouped.needs.length + '</strong></p>' +
+          '<pre style="white-space:pre-wrap; font-family:inherit; font-size:11.5px; color:#334155;">' +
+          escapeHtml($('soap-output').value.trim() || 'No draft SOAP note generated yet.') + '</pre>' +
+        '</div>' +
+      '</div>';
+
+    $('modal-sessions').classList.remove('hidden');
+  }
+
+  function openAllSessionsModal() {
+    const all = loadSessions().sort((a, b) => b.createdAt - a.createdAt);
+    const icFilter = normalizeIC($('input-ic').value);
+    const list = icFilter ? all.filter((s) => s.ic === icFilter) : all;
+
+    $('modal-sessions-title').textContent = icFilter
+      ? '📁 Sessions for IC: ' + icFilter + ' (' + list.length + ')'
+      : '📁 All Saved Unit Sessions (' + list.length + ')';
+
+    const body = $('modal-sessions-body');
+    body.innerHTML = '';
+
+    if (list.length === 0) {
+      body.innerHTML = '<p style="font-size:13px; color:#64748b;">No saved sessions yet. Complete a session and click "Save & Sync".</p>';
+      $('modal-sessions').classList.remove('hidden');
+      return;
+    }
+
+    list.forEach((sess) => {
+      const card = document.createElement('div');
+      card.className = 'history-card';
+      card.innerHTML =
+        '<div class="history-head">' +
+          '<div><strong>' + escapeHtml(sess.patientName) + '</strong> (' + escapeHtml(sess.ic) + ') • ' + formatDate(sess.createdAt) + '</div>' +
+          '<div style="display:flex; gap:6px;">' +
+            '<button type="button" class="btn-action btn-copy btn-load-sess">Load</button>' +
+            '<button type="button" class="btn-action btn-clear btn-del-sess">Delete</button>' +
+          '</div>' +
+        '</div>' +
+        '<div style="font-size:11.5px; color:#475569; margin-bottom:6px;">' +
+          'Therapist: ' + escapeHtml(sess.therapist || '-') + ' | Focus: ' + escapeHtml(sess.sessionFocus || '-') +
+          ' | KKM: ' + (sess.stats ? sess.stats.documented : 0) + '/70' +
+        '</div>';
+
+      card.querySelector('.btn-load-sess').addEventListener('click', () => {
+        $('input-ic').value = sess.ic;
+        fetchPatientByIC();
+        $('soap-output').value = sess.soapText;
+        $('input-therapist-notes').value = sess.therapistNotes || '';
+        state.observations = new Set(sess.observations || []);
+        state.parentConcerns = new Set(sess.parentConcerns || []);
+        state.assessments = JSON.parse(JSON.stringify(sess.assessments || {}));
+        renderChipGroup('obs-chips', DATA.clinicalObservations, state.observations);
+        renderChipGroup('concern-chips', DATA.parentConcerns, state.parentConcerns);
+        updateStatusAndCounts();
+        $('modal-sessions').classList.add('hidden');
+        showToast('Session loaded into editor.');
+      });
+
+      card.querySelector('.btn-del-sess').addEventListener('click', () => {
+        const remaining = loadSessions().filter((x) => x.id !== sess.id);
+        saveSessions(remaining);
+        renderLast3Sessions();
+        openAllSessionsModal();
+        showToast('Session deleted.');
+      });
+
+      body.appendChild(card);
+    });
+
+    $('modal-sessions').classList.remove('hidden');
+  }
+
+  // ---------- Settings Modal ----------
+  function openSettingsModal() {
+    $('set-unit-name').value = state.config.unitName || '';
+    $('set-hospital-name').value = state.config.hospitalName || '';
+    $('set-therapists').value = state.config.therapists
+      .map((t) => t.name + ' | ' + (t.role || 'Pediatric OT'))
+      .join('\n');
+    $('set-gemini-key').value = state.config.geminiApiKey || '';
+    $('modal-settings').classList.remove('hidden');
+  }
+
+  function saveSettingsFromModal() {
+    const unitName = $('set-unit-name').value.trim() || DATA.defaultConfig.unitName;
+    const hospitalName = $('set-hospital-name').value.trim() || DATA.defaultConfig.hospitalName;
+    const lines = $('set-therapists').value.split('\n').map((l) => l.trim()).filter(Boolean);
+    const therapists = lines.map((line, idx) => {
+      const parts = line.split('|').map((p) => p.trim());
+      return {
+        id: 't' + (idx + 1),
+        name: parts[0] || 'Therapist ' + (idx + 1),
+        role: parts[1] || 'Pediatric OT',
+        avatar: '👩‍⚕️'
+      };
+    });
+
+    saveConfig({
+      ...state.config,
+      unitName,
+      hospitalName,
+      therapists: therapists.length ? therapists : DATA.defaultConfig.therapists,
+      geminiApiKey: $('set-gemini-key').value.trim()
+    });
+
+    renderTherapistScreen();
+    applyUnitLabels();
+    $('modal-settings').classList.add('hidden');
+    showToast('⚙️ Settings saved!');
+  }
+
+  function exportBackup() {
+    const dump = {
+      exportedAt: new Date().toISOString(),
+      config: state.config,
+      patients: loadPatients(),
+      sessions: loadSessions()
+    };
+    const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'pediot-soap-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('📥 Backup exported.');
+  }
+
+  function importBackup(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (data.patients) savePatients({ ...loadPatients(), ...data.patients });
+        if (Array.isArray(data.sessions)) {
+          const existing = loadSessions();
+          const ids = new Set(existing.map((s) => s.id));
+          const merged = existing.concat(data.sessions.filter((s) => !ids.has(s.id)));
+          saveSessions(merged);
+        }
+        renderLast3Sessions();
+        showToast('📤 Backup imported successfully!');
+      } catch (err) {
+        showToast('Invalid JSON backup file.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function formatDate(ts) {
+    return new Date(ts).toLocaleDateString('en-MY', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // ---------- Event Wiring ----------
+  function bindEvents() {
+    $('btn-change-therapist').addEventListener('click', () => showScreen('screen-therapist'));
+    $('btn-switch-therapist').addEventListener('click', () => showScreen('screen-therapist'));
+    $('btn-new-client').addEventListener('click', resetClientForm);
+    $('btn-fetch-patient').addEventListener('click', fetchPatientByIC);
+    $('input-ic').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        fetchPatientByIC();
+      }
+    });
+
+    $('btn-generate-soap').addEventListener('click', handleGenerateSOAP);
+    $('btn-save-sync').addEventListener('click', saveCurrentSession);
+    $('btn-copy-soap').addEventListener('click', async () => {
+      const text = $('soap-output').value.trim();
+      if (!text) {
+        showToast('Nothing to copy yet.');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('📋 SOAP note copied to clipboard!');
+      } catch (err) {
+        $('soap-output').select();
+        document.execCommand('copy');
+        showToast('📋 SOAP note copied!');
+      }
+    });
+    $('btn-print-soap').addEventListener('click', () => window.print());
+    $('btn-clear-soap').addEventListener('click', () => {
+      $('soap-output').value = '';
+      updateStatusAndCounts();
+    });
+    $('soap-output').addEventListener('input', updateWordCount);
+
+    $('btn-compare-sessions').addEventListener('click', openCompareModal);
+    $('btn-view-all-sessions').addEventListener('click', openAllSessionsModal);
+
+    // KKM modal actions
+    $('btn-kkm-clear-comp').addEventListener('click', () => {
+      const comp = DATA.kkmComponents.find((c) => c.id === state.activeKkmComponentId);
+      if (!comp) return;
+      delete state.assessments[comp.id];
+      renderKkmModalBody(comp);
+      updateStatusAndCounts();
+    });
+    $('btn-kkm-mark-achieved').addEventListener('click', () => {
+      const comp = DATA.kkmComponents.find((c) => c.id === state.activeKkmComponentId);
+      if (!comp) return;
+      state.assessments[comp.id] = {};
+      comp.items.forEach((_, idx) => {
+        state.assessments[comp.id][idx] = 'achieved';
+      });
+      renderKkmModalBody(comp);
+      updateStatusAndCounts();
+    });
+
+    // Settings
+    $('btn-open-settings-login').addEventListener('click', openSettingsModal);
+    $('btn-open-settings').addEventListener('click', openSettingsModal);
+    $('btn-save-settings').addEventListener('click', saveSettingsFromModal);
+    $('btn-export-data').addEventListener('click', exportBackup);
+    $('input-import-data').addEventListener('change', (e) => {
+      importBackup(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    // Modal close buttons & backdrop click
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $(btn.getAttribute('data-close-modal')).classList.add('hidden');
+      });
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.add('hidden');
+      });
+    });
+  }
+
+  // ---------- Boot ----------
+  renderTherapistScreen();
+  initWorkspaceControls();
+  bindEvents();
+  updateStatusAndCounts();
+})();
+
+</script>
+</body>
+</html>
+

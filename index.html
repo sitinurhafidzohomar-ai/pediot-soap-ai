@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PediOT SOAP AI — Paediatric Occupational Therapy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- SCREEN 1: SELECT THERAPIST -->
+  <section id="screen-therapist" class="auth-screen">
+    <div class="auth-card">
+      <button type="button" class="auth-settings-btn" id="btn-open-settings-login">⚙️ Settings</button>
+      <div class="brand-badge">🧩</div>
+      <h1 class="brand-title">PediOT SOAP AI</h1>
+      <p class="brand-subtitle">
+        Pediatric Occupational Therapy<br />
+        <span id="login-unit-subtitle">Unit Terapi Cara Kerja • Hospital Daerah / Klinik Kesihatan</span>
+      </p>
+      <p class="section-prompt">Select Therapist</p>
+      <div id="therapist-grid" class="therapist-grid"></div>
+      <p class="brand-footer">🌈 Play. Learn. Participate. Grow.</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: CHOOSE CLINICAL PROGRAM -->
+  <section id="screen-program" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="brand-badge">🧩</div>
+      <h1 class="brand-title">PediOT SOAP AI</h1>
+      <p class="brand-subtitle">
+        Pediatric Occupational Therapy<br />
+        <span id="program-unit-subtitle">Unit Terapi Cara Kerja • Hospital Daerah / Klinik Kesihatan</span>
+      </p>
+      <p id="welcome-therapist" class="welcome-line">Welcome, Therapist 🌈</p>
+      <p class="section-prompt">Choose Clinical Program</p>
+      <div id="program-grid" class="program-grid"></div>
+      <button type="button" id="btn-change-therapist" class="btn-pill-soft">← Change Therapist</button>
+      <p class="brand-footer">🌈 Play. Learn. Participate. Grow.</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: MAIN CLINICAL DOCUMENTATION WORKSPACE -->
+  <div id="screen-workspace" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <div class="topbar-logo">🧩</div>
+          <div>
+            <div class="topbar-title">PediOT SOAP AI</div>
+            <div id="topbar-subtitle" class="topbar-sub">Unit Terapi Cara Kerja • School Readiness</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="btn-switch-therapist" class="pill-therapist" title="Change Therapist or Program">
+            👩‍⚕️ <span id="topbar-therapist-name">Therapist</span>
+          </button>
+          <button type="button" id="btn-open-settings" class="pill-settings">⚙️ Settings</button>
+          <button type="button" id="btn-new-client" class="pill-new-client">🔄 New Client</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="notice-bar">
+        Clinical Documentation System — Authorised users only. AI subject to approved clinical configuration.
+      </div>
+
+      <!-- CARD 1: CLIENT & SESSION PROFILE -->
+      <section class="panel-card no-print">
+        <h2 class="panel-title">👶 Client &amp; Session Profile</h2>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="input-ic">Patient IC / MyKid</label>
+            <div class="input-row">
+              <input
+                type="text"
+                id="input-ic"
+                class="form-control"
+                placeholder="12-digit IC / MyKid (e.g. 200512021234)"
+                maxlength="14"
+              />
+              <button type="button" id="btn-fetch-patient" class="btn-fetch">🔍 Fetch</button>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="input-name">Patient Full Name</label>
+            <input type="text" id="input-name" class="form-control" placeholder="Patient full name" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-age">Age</label>
+            <input type="text" id="input-age" class="form-control" placeholder="e.g. 5 y/o 6 m/o" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-gender">Gender</label>
+            <select id="input-gender" class="form-control">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="input-diagnosis">Diagnosis / Clinical Presentation</label>
+            <input
+              type="text"
+              id="input-diagnosis"
+              class="form-control"
+              list="diagnosis-suggestions"
+              placeholder="Type diagnosis here (e.g. ASD, ADHD, GDD, Speech Delay, Fine Motor Delay)"
+            />
+            <datalist id="diagnosis-suggestions">
+              <option value="Autism Spectrum Disorder (ASD)"></option>
+              <option value="Attention Deficit Hyperactivity Disorder (ADHD)"></option>
+              <option value="Global Developmental Delay (GDD)"></option>
+              <option value="Speech and Language Delay"></option>
+              <option value="Down Syndrome"></option>
+              <option value="Sensory Processing Disorder"></option>
+              <option value="Fine Motor &amp; Handwriting Delay"></option>
+              <option value="Specific Learning Disorder / Dyslexia"></option>
+              <option value="Cerebral Palsy"></option>
+            </datalist>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-therapist">Therapist In-Charge</label>
+            <input type="text" id="input-therapist" class="form-control" readonly />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-program">Clinical Program</label>
+            <input type="text" id="input-program" class="form-control" readonly />
+          </div>
+
+          <div class="form-group full">
+            <label class="form-label" for="select-session-focus">Session Focus</label>
+            <select id="select-session-focus" class="form-control"></select>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD 2: PATIENT PROGRESS -->
+      <section class="panel-card no-print">
+        <h2 class="panel-title">🌱 Patient Progress</h2>
+        <p class="panel-desc">
+          Document the patient's functional performance, clinical findings and progress observed during today's occupational therapy session.
+        </p>
+
+        <!-- Clinical Observation -->
+        <div class="sub-card blue">
+          <div class="sub-card-title">👀 Clinical Observation</div>
+          <div class="sub-card-hint">General observations during today's session.</div>
+          <div id="obs-chips" class="chip-group"></div>
+        </div>
+
+        <!-- Parent's Concerns -->
+        <div class="sub-card peach">
+          <div class="sub-card-title">👨‍👩‍👧 Parent's Concerns</div>
+          <div class="sub-card-hint">Select concerns reported by the caregiver only. Leave blank if no report was obtained.</div>
+          <div id="concern-chips" class="chip-group"></div>
+        </div>
+
+        <!-- KKM School Readiness Assessment -->
+        <div class="sub-card purple">
+          <div class="sub-card-title">📋 KKM School Readiness Assessment</div>
+          <div class="sub-card-hint">
+            Select a component to document assessment findings. Multiple selections are allowed for components 1-6. Leave unassessed activities blank.
+          </div>
+
+          <div class="kkm-stats">
+            <div class="stat-box">
+              <div class="stat-value" id="stat-total-items">70</div>
+              <div class="stat-label">TOTAL ITEMS</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="stat-documented-items">0</div>
+              <div class="stat-label">DOCUMENTED</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="stat-components-count">7</div>
+              <div class="stat-label">COMPONENTS</div>
+            </div>
+          </div>
+
+          <div id="kkm-grid" class="kkm-grid"></div>
+        </div>
+
+        <!-- Therapist's Notes -->
+        <div class="form-group">
+          <label class="form-label" for="input-therapist-notes">📝 Therapist's Notes</label>
+          <textarea
+            id="input-therapist-notes"
+            class="form-control notes-textarea"
+            placeholder="Activities performed, caregiver report if available, patient's response, functional performance, improvements, difficulties and assistance required during today's session..."
+          ></textarea>
+          <div class="ai-hint">
+            ✨ AI will organise the documented findings into a complete clinical SOAP note, including clinical reasoning, therapy aims and intervention plan.
+          </div>
+        </div>
+      </section>
+
+      <!-- GENERATE BUTTON -->
+      <button type="button" id="btn-generate-soap" class="btn-generate-soap no-print">
+        ✨ Generate AI Clinical SOAP ✨
+      </button>
+
+      <!-- CARD 3: CLINICAL OT SOAP NOTE -->
+      <section class="panel-card">
+        <h2 class="panel-title no-print">📄 Clinical OT SOAP Note</h2>
+
+        <div class="soap-toolbar no-print">
+          <button type="button" id="btn-save-sync" class="btn-action btn-save">📌 Save &amp; Sync</button>
+          <button type="button" id="btn-copy-soap" class="btn-action btn-copy">📋 Copy</button>
+          <button type="button" id="btn-print-soap" class="btn-action btn-print">🖨️ Print</button>
+          <button type="button" id="btn-clear-soap" class="btn-action btn-clear">Clear</button>
+        </div>
+
+        <div class="sessions-strip no-print">
+          <div class="sessions-strip-label">📊 Last 3 Sessions</div>
+          <div class="sessions-strip-row">
+            <span id="last-session-slots" class="sessions-strip-row"></span>
+            <button type="button" id="btn-compare-sessions" class="btn-compare">Compare</button>
+            <button type="button" id="btn-view-all-sessions" class="btn-view-all">📁 View All Sessions</button>
+          </div>
+        </div>
+
+        <div id="soap-status-banner" class="status-banner no-print">
+          ⭐ Select assessment findings to begin.
+        </div>
+
+        <textarea
+          id="soap-output"
+          class="soap-editor"
+          placeholder="AI-generated full clinical SOAP note will appear here..."
+        ></textarea>
+
+        <div class="soap-footer no-print">
+          <span>AI draft — therapist review required.</span>
+          <span id="soap-word-count">0 words</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: KKM COMPONENT ASSESSMENT -->
+  <div id="modal-kkm" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div id="modal-kkm-title" class="modal-title">Component</div>
+          <div id="modal-kkm-sub" style="font-size: 11px; color: #64748b;">Tap a status for each assessed item (tap again to leave blank).</div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-kkm">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-kkm-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="btn-kkm-clear-comp" class="btn-action btn-clear">Clear Component</button>
+        <button type="button" id="btn-kkm-mark-achieved" class="btn-action btn-print">Mark All Achieved</button>
+        <button type="button" class="btn-action btn-copy" data-close-modal="modal-kkm">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SESSION HISTORY / COMPARE -->
+  <div id="modal-sessions" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div id="modal-sessions-title" class="modal-title">📁 Saved Sessions</div>
+        <button type="button" class="modal-close" data-close-modal="modal-sessions">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-sessions-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-action btn-copy" data-close-modal="modal-sessions">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS -->
+  <div id="modal-settings" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">⚙️ Unit &amp; System Settings</div>
+        <button type="button" class="modal-close" data-close-modal="modal-settings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="set-unit-name">Unit Name</label>
+            <input type="text" id="set-unit-name" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="set-hospital-name">Hospital / Clinic Name</label>
+            <input type="text" id="set-hospital-name" class="form-control" />
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="set-therapists">Therapists (one per line: Name | Role)</label>
+            <textarea id="set-therapists" class="form-control" rows="4" placeholder="Hafidzoh | Pediatric OT&#10;Amirah | Pediatric OT"></textarea>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="set-gemini-key">Google Gemini API Key (Optional — leave blank to use built-in clinical SOAP generator)</label>
+            <input type="password" id="set-gemini-key" class="form-control" placeholder="AIza..." />
+          </div>
+          <div class="form-group full" style="border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 4px;">
+            <label class="form-label">Data Backup (JSON)</label>
+            <div class="soap-toolbar" style="margin-top: 4px; margin-bottom: 0;">
+              <button type="button" id="btn-export-data" class="btn-action btn-print">📥 Export All Records</button>
+              <label class="btn-action btn-clear" style="cursor: pointer;">
+                📤 Import Backup
+                <input type="file" id="input-import-data" accept="application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-action btn-clear" data-close-modal="modal-settings">Cancel</button>
+        <button type="button" id="btn-save-settings" class="btn-action btn-copy">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="kkm-data.js"></script>
+  <script src="soap-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
