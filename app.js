@@ -821,21 +821,37 @@
 
     $('btn-generate-soap').addEventListener('click', handleGenerateSOAP);
     $('btn-save-sync').addEventListener('click', saveCurrentSession);
-    $('btn-copy-soap').addEventListener('click', async () => {
-      const text = $('soap-output').value.trim();
+    async function copySoapToClipboard(triggerBtn) {
+      const editor = $('soap-output');
+      const text = editor.value.trim();
       if (!text) {
-        showToast('Nothing to copy yet.');
+        showToast('Nothing to copy yet. Generate or write a SOAP note first.');
         return;
       }
       try {
         await navigator.clipboard.writeText(text);
-        showToast('📋 SOAP note copied to clipboard!');
       } catch (err) {
-        $('soap-output').select();
+        editor.focus();
+        editor.select();
         document.execCommand('copy');
-        showToast('📋 SOAP note copied!');
       }
-    });
+
+      if (triggerBtn) {
+        const originalText = triggerBtn.dataset.originalLabel || triggerBtn.textContent;
+        triggerBtn.dataset.originalLabel = originalText;
+        triggerBtn.textContent = '✅ Copied! Ready to paste into CPRC';
+        triggerBtn.classList.add('copied');
+        clearTimeout(triggerBtn._copyTimer);
+        triggerBtn._copyTimer = setTimeout(() => {
+          triggerBtn.textContent = originalText;
+          triggerBtn.classList.remove('copied');
+        }, 2200);
+      }
+      showToast('📋 All SOAP note copied! Ready to paste into CPRC.');
+    }
+
+    $('btn-copy-soap').addEventListener('click', (e) => copySoapToClipboard(e.currentTarget));
+    $('btn-copy-cprc').addEventListener('click', (e) => copySoapToClipboard(e.currentTarget));
     $('btn-print-soap').addEventListener('click', () => window.print());
     $('btn-clear-soap').addEventListener('click', () => {
       $('soap-output').value = '';

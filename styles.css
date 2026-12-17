@@ -852,6 +852,35 @@ button, input, select, textarea {
   color: var(--text-muted);
 }
 
+.soap-bottom-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.btn-copy-cprc {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(90deg, #0f766e 0%, #0284c7 100%);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-copy-cprc:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.btn-copy-cprc.copied {
+  background: linear-gradient(90deg, #16a34a 0%, #0d9488 100%);
+}
+
 /* Modal Backdrop & Dialog */
 .modal-backdrop {
   position: fixed;
