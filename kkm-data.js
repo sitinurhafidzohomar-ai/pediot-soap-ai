@@ -5,8 +5,8 @@
 
 window.PEDIOT_DATA = {
   defaultConfig: {
-    unitName: 'Unit Terapi Cara Kerja',
-    hospitalName: 'Hospital Daerah / Klinik Kesihatan',
+    unitName: 'Pediatric Occupational Therapy Unit',
+    hospitalName: 'District Hospital / Health Clinic',
     geminiApiKey: '',
     geminiModel: 'gemini-2.5-flash',
     therapists: [
